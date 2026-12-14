@@ -5,7 +5,8 @@
 # Expects this repo at <tree>/lineage_gsi (as placed by manifest/lineage_gsi.xml).
 #
 # Usage: lineage_gsi/scripts/build.sh [--sync|--reset] [variant ...]
-#   --sync     discard applied patches, repo sync, re-apply patches
+#   --sync     discard applied patches, refresh .repo/local_manifests from
+#              manifest/, repo sync, re-apply patches
 #   --reset    discard applied patches and re-apply them without a network sync
 #              (only lineage_gsi itself is fetched, to pick up patch changes)
 #   variant    bgN4 (default), bvN4, bgNE, bvNE
@@ -41,6 +42,13 @@ if [ "$sync" -eq 1 ] || [ "$reset" -eq 1 ]; then
     repo forall -c 'git am --abort >/dev/null 2>&1; git reset -q --hard; git clean -qfd' || true
     rm -f "$marker"
     if [ "$sync" -eq 1 ]; then
+        # The tree's local manifest is a one-time copy made at setup (README),
+        # so manifest changes in this repo never reach it on their own. On
+        # 2026-12-14 TrebleDroid/treble_app dropped `master` for `main`, and
+        # the stale copy made the full sync fail. Fetch this repo first, then
+        # refresh the copy from it before syncing everything else.
+        repo sync -c --force-sync --no-tags --no-clone-bundle lineage_gsi
+        cp lineage_gsi/manifest/lineage_gsi.xml .repo/local_manifests/lineage_gsi.xml
         repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j"$JOBS"
     else
         repo sync -l -j"$JOBS"

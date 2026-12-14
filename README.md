@@ -71,7 +71,7 @@ curl -o .repo/local_manifests/lineage_gsi.xml \
 repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j8
 
 lineage_gsi/scripts/build.sh            # applies patches, builds treble_app and bgN4
-lineage_gsi/scripts/build.sh --sync     # later: re-sync and rebuild from scratch
+lineage_gsi/scripts/build.sh --sync     # later: refresh the local manifest, re-sync, rebuild
 lineage_gsi/scripts/build.sh --reset    # re-apply patches after changing them, no full sync
 ```
 
