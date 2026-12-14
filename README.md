@@ -56,8 +56,13 @@ depends on how closely the vendor followed Treble.
 
   v2026.10.16 was booted on it via DSU on 2026-10-19. Face unlock, adaptive
   brightness, 120 Hz, Wi-Fi, Bluetooth, both cameras, speakers, vibration and
-  double-tap to wake work. Headphones, the cover, the pen, DisplayPort and
-  microSD have not been tried yet.
+  double-tap to wake work.
+  v2026.12.14 was booted via DSU and then flashed over v2026.10.16 with data
+  kept, on 2026-12-14. `dsu-test.sh check` passed 15 of 15, including the
+  headset jack input device, the hall sensor and DisplayPort audio monitoring;
+  the pen input device is detected too. Plugging in headphones, closing the
+  cover, writing with the pen, DisplayPort output and microSD have not been
+  tried by hand yet.
 - Samsung Galaxy A04 (SM-A045F): a user booted a build of this patch set via DSU.
 
 ## Build
